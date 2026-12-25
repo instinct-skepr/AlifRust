@@ -81,6 +81,10 @@ C++ stays a reference for comparison only and is never chosen for new code.
   cost `stdlib/bench_random_dist.alif` (300,000 calls: عشوائي 30-32 ms, منتظم 50 ms, ثلاثي 87 ms, اسي 63 ms).
   Done: `عينة` (sample) in `library/العشوائي.aliflib`, parity-tested against CPython `random.sample` in `tests/t9_sample.alif`
   (both of CPython's branches: pool for small populations, set for large ones).
+  Done: `منسق` (asctime) in `library/تنسيق_الوقت.aliflib`, byte-identical to the C++ one on 22 cases in `tests/t10_asctime.alif`
+  (all seven weekdays, all twelve months, padding, midnight, year 1900); cost `stdlib/bench_asctime.alif`
+  (200,000 calls: C++ 136-154 ms, Alif 236-241 ms, about 1.6x). Note the weekday mapping: Alif's tuple starts at Monday,
+  the C++ table starts at Sunday, so the Alif version adds one and wraps.
 
 ## Measured numbers
 - lexbench (596,201 tokens): C++ 502.7 ms, Rust 17.7 ms (mean of 5 runs).
