@@ -70,6 +70,9 @@ C++ stays a reference for comparison only and is never chosen for new code.
 - **Standard library: work in progress in Alif.** The inventory is in `documents/مخزون_المكتبة_في_ألف.md`.
   Done: `اجمع` in `library/الدوال_المنطقية.aliflib`, parity-tested against the C++ builtin in `tests/t7_sum_parity.alif`;
   cost `stdlib/bench_sum_lib.alif` (2,000,000 ints: C++ 24.8-25.3 ms, Alif 24.8-25.3 ms, same result).
+  Done: `ثلاثي` and `اسي` in `library/العشوائي.aliflib`, parity-tested against CPython `random` in `tests/t8_random_dist.alif`
+  (exact float equality; the C++ random core is a port of CPython's, so CPython is the reference for the distribution layer);
+  cost `stdlib/bench_random_dist.alif` (300,000 calls: عشوائي 30-32 ms, منتظم 50 ms, ثلاثي 87 ms, اسي 63 ms).
 
 ## Measured numbers
 - lexbench (596,201 tokens): C++ 502.7 ms, Rust 17.7 ms (mean of 5 runs).
