@@ -73,6 +73,8 @@ C++ stays a reference for comparison only and is never chosen for new code.
   Done: `ثلاثي` and `اسي` in `library/العشوائي.aliflib`, parity-tested against CPython `random` in `tests/t8_random_dist.alif`
   (exact float equality; the C++ random core is a port of CPython's, so CPython is the reference for the distribution layer);
   cost `stdlib/bench_random_dist.alif` (300,000 calls: عشوائي 30-32 ms, منتظم 50 ms, ثلاثي 87 ms, اسي 63 ms).
+  Done: `عينة` (sample) in `library/العشوائي.aliflib`, parity-tested against CPython `random.sample` in `tests/t9_sample.alif`
+  (both of CPython's branches: pool for small populations, set for large ones).
 
 ## Measured numbers
 - lexbench (596,201 tokens): C++ 502.7 ms, Rust 17.7 ms (mean of 5 runs).
