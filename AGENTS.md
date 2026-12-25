@@ -68,6 +68,8 @@ C++ stays a reference for comparison only and is never chosen for new code.
   translator emits all 30 of AlifCompile.cpp's functions. 264 compiler errors remain in the generated code; nothing
   is swapped in yet, so the C++ compiler still produces all bytecode.
 - **Standard library: work in progress in Alif.** The inventory is in `documents/مخزون_المكتبة_في_ألف.md`.
+  Done: `اجمع` in `library/الدوال_المنطقية.aliflib`, parity-tested against the C++ builtin in `tests/t7_sum_parity.alif`;
+  cost `stdlib/bench_sum_lib.alif` (2,000,000 ints: C++ 24.8-25.3 ms, Alif 24.8-25.3 ms, same result).
 
 ## Measured numbers
 - lexbench (596,201 tokens): C++ 502.7 ms, Rust 17.7 ms (mean of 5 runs).
