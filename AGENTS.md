@@ -75,12 +75,16 @@ C++ stays a reference for comparison only and is never chosen for new code.
   per call, so the call overhead, not the generator, is what a swap removes.
 - **Standard library: work in progress in Alif.** The inventory is in `documents/مخزون_المكتبة_في_ألف.md`.
   Done: `اجمع` in `library/الدوال_المنطقية.aliflib`, parity-tested against the C++ builtin in `tests/t7_sum_parity.alif`;
-  cost `stdlib/bench_sum_lib.alif` (2,000,000 ints: C++ 24.8-25.3 ms, Alif 24.8-25.3 ms, same result).
+  cost `stdlib/bench_sum_lib.alif` (2,000,000 ints: C++ 24.9-25.2 ms, Alif 64.4-64.8 ms, 2.6x).
   Done: `ثلاثي` and `اسي` in `library/العشوائي.aliflib`, parity-tested against CPython `random` in `tests/t8_random_dist.alif`
   (exact float equality; the C++ random core is a port of CPython's, so CPython is the reference for the distribution layer);
   cost `stdlib/bench_random_dist.alif` (300,000 calls: عشوائي 30-32 ms, منتظم 50 ms, ثلاثي 87 ms, اسي 63 ms).
   Done: `عينة` (sample) in `library/العشوائي.aliflib`, parity-tested against CPython `random.sample` in `tests/t9_sample.alif`
   (both of CPython's branches: pool for small populations, set for large ones).
+  Done: `مرتب` (sorted, stable: key+position decoration then quicksort, `key=`/`reverse=` supported) in
+  `library/الدوال_المنطقية.aliflib`, parity-tested on 13 cases in `tests/t11_sorted.alif`; cost
+  `stdlib/bench_sorted_lib.alif` (20,000 ints: C++ 2.9-3.0 ms, Alif 68.3-69.5 ms, 23.5x). It stays in Alif by decision.
+  Call library functions by their qualified name (`الدوال_المنطقية.مرتب`): a bare `مرتب(...)` resolves to the C++ builtin.
   Done: `منسق` (asctime) in `library/تنسيق_الوقت.aliflib`, byte-identical to the C++ one on 22 cases in `tests/t10_asctime.alif`
   (all seven weekdays, all twelve months, padding, midnight, year 1900); cost `stdlib/bench_asctime.alif`
   (200,000 calls: C++ 136-154 ms, Alif 236-241 ms, about 1.6x). Note the weekday mapping: Alif's tuple starts at Monday,
