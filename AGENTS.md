@@ -67,6 +67,12 @@ C++ stays a reference for comparison only and is never chosen for new code.
   Rust and verified 33/33 against the C++ layout, the 26 `_alifCompiler_*` accessors are bridged and compile, and the
   translator emits all 30 of AlifCompile.cpp's functions. 264 compiler errors remain in the generated code; nothing
   is swapped in yet, so the C++ compiler still produces all bytecode.
+- **Random core: ported to Rust (not wired in yet).** `rust-port/random` holds MT19937 with CPython's seeding
+  (`from_int` splits a non-negative seed into 32-bit words), `random()` and `getrandbits(k)` for k <= 32.
+  Parity: `cargo test --release` compares against values produced by the C++ build via
+  `rust-port/random/tools/gen_golden.alif` (`tests/golden.txt`). Throughput: 1.95 ns per 32-bit draw,
+  5.67 ns per `random()` (`cargo run --release --example bench`); the interpreter path costs about 100 ns
+  per call, so the call overhead, not the generator, is what a swap removes.
 - **Standard library: work in progress in Alif.** The inventory is in `documents/مخزون_المكتبة_في_ألف.md`.
   Done: `اجمع` in `library/الدوال_المنطقية.aliflib`, parity-tested against the C++ builtin in `tests/t7_sum_parity.alif`;
   cost `stdlib/bench_sum_lib.alif` (2,000,000 ints: C++ 24.8-25.3 ms, Alif 24.8-25.3 ms, same result).
