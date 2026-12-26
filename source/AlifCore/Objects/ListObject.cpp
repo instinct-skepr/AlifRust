@@ -2427,7 +2427,8 @@ static AlifObject* list_richCompare(AlifObject* _v, AlifObject* _w, AlifIntT _op
 			return nullptr;
 		}
 		if (!cmp_) {
-			ALIF_RETURN_RICHCOMPARE(0, 0, _op);
+			/* أول عنصر مختلف: نتيجة المقارنة عنده هي نتيجة المصفوفتين (ترتيب معجمي) */
+			return alifObject_richCompare(vItemObj, wItemObj, _op);
 		}
 	}
 }
