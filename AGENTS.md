@@ -81,6 +81,10 @@ C++ stays a reference for comparison only and is never chosen for new code.
   cost `stdlib/bench_random_dist.alif` (300,000 calls: عشوائي 30-32 ms, منتظم 50 ms, ثلاثي 87 ms, اسي 63 ms).
   Done: `عينة` (sample) in `library/العشوائي.aliflib`, parity-tested against CPython `random.sample` in `tests/t9_sample.alif`
   (both of CPython's branches: pool for small populations, set for large ones).
+  Done: `اقصى`/`ادنى` (max/min) in `library/الدوال_المنطقية.aliflib`, 13 parity cases in `tests/t12_minmax.alif`
+  (args, iterable, key, strings, empty-iterable message); cost `stdlib/bench_minmax.alif`
+  (500,000 items: C++ 8.4-8.6 ms, Alif 24.0-25.8 ms, 2.9x). `default=` works in the Alif version; the C++ path
+  returns without setting an exception (logged in problems-لغة-ألف.md).
   Done: `مرتب` (sorted, stable: key+position decoration then quicksort, `key=`/`reverse=` supported) in
   `library/الدوال_المنطقية.aliflib`, parity-tested on 13 cases in `tests/t11_sorted.alif`; cost
   `stdlib/bench_sorted_lib.alif` (20,000 ints: C++ 2.9-3.0 ms, Alif 68.3-69.5 ms, 23.5x). It stays in Alif by decision.
