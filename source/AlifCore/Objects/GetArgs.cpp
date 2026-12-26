@@ -1595,14 +1595,13 @@ static AlifIntT vGetArgsKeywordsFast_impl(AlifObject* const* args, AlifSizeT nar
 		nkwargs = 0;
 	}
 	if (nargs + nkwargs > len) {
-		//alifErr_format(_alifExcTypeError_,
-		//	"%.200s%s takes at most %d %sargument%s (%zd given)",
-		//	(parser->fname == nullptr) ? "function" : parser->fname,
-		//	(parser->fname == nullptr) ? "" : "()",
-		//	len,
-		//	(nargs == 0) ? "keyword " : "",
-		//	(len == 1) ? "" : "s",
-		//	nargs + nkwargs);
+		alifErr_format(_alifExcTypeError_,
+			"%.200s%s تحتاج على الأكثر %d %s (المعطى %zd)",
+			(parser->fname == nullptr) ? "دالة" : parser->fname,
+			(parser->fname == nullptr) ? "" : "()",
+			len,
+			(nargs == 0) ? "كلمة مفتاحية" : "معامل",
+			nargs + nkwargs);
 		return clean_return(0, &freelist);
 	}
 	if (parser->max < nargs) {
@@ -1668,26 +1667,11 @@ static AlifIntT vGetArgsKeywordsFast_impl(AlifObject* const* args, AlifSizeT nar
 		}
 
 		if (i < parser->min) {
-			if (i < pos) {
-				AlifSizeT min = ALIF_MIN(pos, parser->min);
-				//alifErr_format(_alifExcTypeError_,
-				//	"%.200s%s takes %s %d positional argument%s"
-				//	" (%zd given)",
-				//	(parser->fname == nullptr) ? "function" : parser->fname,
-				//	(parser->fname == nullptr) ? "" : "()",
-				//	min < parser->max ? "at least" : "exactly",
-				//	min,
-				//	min == 1 ? "" : "s",
-				//	nargs);
-			}
-			else {
-				keyword = ALIFTUPLE_GET_ITEM(kwtuple, i - pos);
-				//alifErr_format(_alifExcTypeError_, "%.200s%s missing required "
-				//	"argument '%U' (pos %d)",
-				//	(parser->fname == nullptr) ? "function" : parser->fname,
-				//	(parser->fname == nullptr) ? "" : "()",
-				//	keyword, i + 1);
-			}
+			alifErr_format(_alifExcTypeError_,
+				"%.200s%s ينقصها معامل مطلوب (الموضع %d)",
+				(parser->fname == nullptr) ? "دالة" : parser->fname,
+				(parser->fname == nullptr) ? "" : "()",
+				i + 1);
 			return clean_return(0, &freelist);
 		}
 		if (!nkwargs) {
@@ -1722,7 +1706,10 @@ static AlifIntT vGetArgsKeywordsFast_impl(AlifObject* const* args, AlifSizeT nar
 			}
 		}
 
-		//error_unexpectedKeywordArg(kwargs, kwnames, kwtuple, parser->fname);
+		alifErr_format(_alifExcTypeError_,
+			"معامل مفتاحي غير متوقع في %.200s%s",
+			(parser->fname == nullptr) ? "دالة" : parser->fname,
+			(parser->fname == nullptr) ? "" : "()");
 		return clean_return(0, &freelist);
 	}
 
