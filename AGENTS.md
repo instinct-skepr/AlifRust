@@ -67,6 +67,13 @@ C++ stays a reference for comparison only and is never chosen for new code.
   Rust and verified 33/33 against the C++ layout, the 26 `_alifCompiler_*` accessors are bridged and compile, and the
   translator emits all 30 of AlifCompile.cpp's functions. 264 compiler errors remain in the generated code; nothing
   is swapped in yet, so the C++ compiler still produces all bytecode.
+- **Math module: ported to Rust (not wired in yet).** `rust-port/math` holds sin/cos/tan/abs/sqrt/exp/log/ceil/floor,
+  degrees/radians, dist, factorial, gcd, lcm and the constants, with the same libm calls as C++.
+  Parity: `cargo test --release` compares 88 values produced by the C++ build via
+  `rust-port/math/tools/gen_golden.alif` (`tests/golden.txt`), bit-exact. Throughput
+  (`cargo run --release --example bench`): sin 7.90 ns, sqrt 1.77, log 3.07, exp 3.34, degrees 0.53 per call.
+  The golden avoids exponent notation: Alif prints it with an Arabic letter instead of `e`
+  (logged in problems-لغة-ألف.md).
 - **Random core: ported to Rust (not wired in yet).** `rust-port/random` holds MT19937 with CPython's seeding
   (`from_int` splits a non-negative seed into 32-bit words), `random()` and `getrandbits(k)` for k <= 32.
   Parity: `cargo test --release` compares against values produced by the C++ build via
