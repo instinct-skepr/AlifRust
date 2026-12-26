@@ -1498,14 +1498,14 @@ static AlifObject* builtin_sumImpl(AlifObject* module,
 			return nullptr;
 		}
 		if (ALIFBYTES_CHECK(result)) {
-			//alifErr_setString(_alifExcTypeError_,
-			//	"اجمع() لا تستطيع جمع الثمانيات [بدل من ذلك استخدم ب''.ضم(سلسلة)]");
+			alifErr_setString(_alifExcTypeError_,
+				"اجمع() لا تستطيع جمع الثمانيات [بدل من ذلك استخدم ب''.ضم(تسلسل)]");
 			ALIF_DECREF(iter);
 			return nullptr;
 		}
 		if (ALIFBYTEARRAY_CHECK(result)) {
-			//alifErr_setString(_alifExcTypeError_,
-			//	"اجمع() لا تستطيع جمع مصفوفة الثمانيات [بدل من ذلك استخدم ب''.ضم(سلسلة)]");
+			alifErr_setString(_alifExcTypeError_,
+				"اجمع() لا تستطيع جمع مصفوفة الثمانية [بدل من ذلك استخدم ب''.ضم(تسلسل)]");
 			ALIF_DECREF(iter);
 			return nullptr;
 		}
