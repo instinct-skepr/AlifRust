@@ -911,7 +911,7 @@ static AlifObject* min_max(AlifObject* const* args, AlifSizeT nargs,
 	AlifObject* kwnames, AlifIntT op) { // 1795
 	AlifObject* it = nullptr, * item{}, * val{}, * maxitem{}, * maxval{}, * keyfunc = nullptr;
 	AlifObject* defaultval = nullptr;
-	static const char* const keywords[] = { "مفتاح", "إفتراضي", nullptr };
+	static const char* const keywords[] = { "مفتاح", "الافتراضي", nullptr };
 	static AlifArgParser parserMin = { "|$OO:min", keywords, 0 };
 	static AlifArgParser parserMax = { "|$OO:max", keywords, 0 };
 	const char* name = (op == ALIF_LT) ? "ادنى" : "اقصى";
