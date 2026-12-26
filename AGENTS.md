@@ -67,6 +67,11 @@ C++ stays a reference for comparison only and is never chosen for new code.
   Rust and verified 33/33 against the C++ layout, the 26 `_alifCompiler_*` accessors are bridged and compile, and the
   translator emits all 30 of AlifCompile.cpp's functions. 264 compiler errors remain in the generated code; nothing
   is swapped in yet, so the C++ compiler still produces all bytecode.
+- **Time module: the arithmetic moved to Rust (not wired in yet).** `rust-port/time` converts epoch seconds to
+  the time fields (UTC) and reproduces `checktm`'s Arabic validation messages; everything that calls the OS
+  (localtime, clock_gettime, sleep) stays in C++. Parity: `cargo test --release` matches `الوقت.وقت()` from the
+  C++ build under TZ=UTC on 13 timestamps, plus leap years and a pre-1970 timestamp. Throughput: 16.93 ns per
+  conversion (`cargo run --release --example bench`).
 - **Math module: ported to Rust (not wired in yet).** `rust-port/math` holds sin/cos/tan/abs/sqrt/exp/log/ceil/floor,
   degrees/radians, dist, factorial, gcd, lcm and the constants, with the same libm calls as C++.
   Parity: `cargo test --release` compares 88 values produced by the C++ build via
