@@ -2042,17 +2042,16 @@ err:
 AlifIntT _alifArg_checkPositional(const char* name, AlifSizeT nargs,
 	AlifSizeT min, AlifSizeT max) { // 2778
 	if (nargs < min) {
-		//if (name != nullptr)
-		//	alifErr_format(
-		//		_alifExcTypeError_,
-		//		"%.200s expected %s%zd argument%s, got %zd",
-		//		name, (min == max ? "" : "at least "), min, min == 1 ? "" : "s", nargs);
-		//else
-		//	alifErr_format(
-		//		_alifExcTypeError_,
-		//		"unpacked tuple should have %s%zd element%s,"
-		//		" but has %zd",
-		//		(min == max ? "" : "at least "), min, min == 1 ? "" : "s", nargs);
+		if (name != nullptr)
+			alifErr_format(
+				_alifExcTypeError_,
+				"%.200s يتوقع %s%zd معامل, ولكن تم تمرير %zd",
+				name, (min == max ? "" : "على الأقل "), min, nargs);
+		else
+			alifErr_format(
+				_alifExcTypeError_,
+				"المترابطة المفكوكة يجب أن تحتوي %s%zd عنصر, ولكنها تحتوي %zd",
+				(min == max ? "" : "على الأقل "), min, nargs);
 		return 0;
 	}
 
@@ -2061,17 +2060,16 @@ AlifIntT _alifArg_checkPositional(const char* name, AlifSizeT nargs,
 	}
 
 	if (nargs > max) {
-		//if (name != nullptr)
-		//	alifErr_format(
-		//		_alifExcTypeError_,
-		//		"%.200s expected %s%zd argument%s, got %zd",
-		//		name, (min == max ? "" : "at most "), max, max == 1 ? "" : "s", nargs);
-		//else
-		//	alifErr_format(
-		//		_alifExcTypeError_,
-		//		"unpacked tuple should have %s%zd element%s,"
-		//		" but has %zd",
-		//		(min == max ? "" : "at most "), max, max == 1 ? "" : "s", nargs);
+		if (name != nullptr)
+			alifErr_format(
+				_alifExcTypeError_,
+				"%.200s يتوقع %s%zd معامل, ولكن تم تمرير %zd",
+				name, (min == max ? "" : "على الأكثر "), max, nargs);
+		else
+			alifErr_format(
+				_alifExcTypeError_,
+				"المترابطة المفكوكة يجب أن تحتوي %s%zd عنصر, ولكنها تحتوي %zd",
+				(min == max ? "" : "على الأكثر "), max, nargs);
 		return 0;
 	}
 
@@ -2161,6 +2159,6 @@ AlifIntT _alifArg_noKwnames(const char* funcname, AlifObject* kwnames) { // 2921
 		return 1;
 	}
 
-	//alifErr_format(_alifExcTypeError_, "%s() takes no keyword arguments", funcname);
+	alifErr_format(_alifExcTypeError_, "%s() لا تقبل معاملات مفتاحية", funcname);
 	return 0;
 }
