@@ -1374,11 +1374,8 @@ AlifSizeT alifMapping_size(AlifObject* _o) { // 2270
 		return len;
 	}
 
-	if (ALIF_TYPE(_o)->asSequence and ALIF_TYPE(_o)->asSequence->length) {
-		//type_error("%.200s is not a mapping", _o);
-		return -1;
-	}
-	//type_error("object of type '%.200s' has no len()", _o);
+	alifErr_format(_alifExcTypeError_,
+		"كائن من نوع '%.200s' ليس له طول", ALIF_TYPE(_o)->name);
 	return -1;
 }
 

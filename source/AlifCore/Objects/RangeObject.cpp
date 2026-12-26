@@ -258,6 +258,16 @@ Fail:
 static AlifObject* range_iter(AlifObject*); // 739
 static AlifObject* range_reverse(AlifObject*, AlifObject*); // 740
 
+static AlifSizeT range_length(AlifObject* _r) { // طول المدى: العدد المحسوب مسبقاً
+	return alifLong_asSizeT(((RangeObject*)_r)->length);
+}
+
+
+static AlifSequenceMethods _rangeAsSequence_ = {
+	.length = range_length,
+};
+
+
 static AlifMethodDef _rangeMethods_[] = { // 752
 	{"__معكوس__",    range_reverse, METHOD_NOARGS},
 	{nullptr, nullptr}
@@ -272,7 +282,7 @@ AlifTypeObject _alifRangeType_ = { // 767
 		//.dealloc = (Destructor)range_dealloc,
 		//.repr = (ReprFunc)range_repr,
 		//.asNumber = &_rangeAsNumber,
-		//.asSequence = &_rangeAsSequence_,
+		.asSequence = &_rangeAsSequence_,
 		//.asMapping = &_rangeAsMapping,
 		//.hash = (HashFunc)range_hash,
 		.getAttro = alifObject_genericGetAttr,
