@@ -173,12 +173,12 @@ error:
 static const char* const _lcFloatStrings_[] = { // 928
 	"لانهائي",
 	"nan",
-	"هـ",
+	"e",
 };
 static const char* const _ucFloatStrings_[] = { // 933
 	"لانهائي",
 	"NAN",
-	"هـ",
+	"E",
 };
 
 
@@ -343,8 +343,11 @@ static char* format_floatShort(double _d, char _formatCode,
 		p--;
 
 	if (use_exp) {
-		strncpy(p, _floatStrings[OFS_E], 4); //* alif
-		p += 4; //* alif
+		// علامة الأس بطولها الحقيقي، لا 4 بايت ثابتة (كانت تكرر الحرف)
+		const char* expMarker = _floatStrings[OFS_E];
+		const size_t expMarkerLen = strlen(expMarker);
+		memcpy(p, expMarker, expMarkerLen);
+		p += expMarkerLen;
 		exp_len = sprintf(p, "%+.02d", exp);
 		p += exp_len;
 	}
