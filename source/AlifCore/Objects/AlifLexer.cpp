@@ -657,7 +657,7 @@ again:
 					if (c_ == '_') { c_ = tok_nextChar(_tokState); }
 					if (c_ < '0' or c_ >= '8') {
 						if (ALIF_ISDIGIT(c_)) {
-							return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثماني غير صحيح '%d'", c_));
+							return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثماني غير صحيح '%c'", c_));
 						}
 						else {
 							tok_backup(_tokState, c_);
@@ -669,7 +669,7 @@ again:
 					} while ('0' <= c_ and c_ < '8');
 				} while (c_ == '-');
 				if (ALIF_ISDIGIT(c_)) {
-					return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثماني غير صحيح '%d'", c_));
+					return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثماني غير صحيح '%c'", c_));
 				}
 				if (!verify_endOfNumber(_tokState, c_, "ثماني")) {
 					return MAKE_TOKEN(ERRORTOKEN);
@@ -683,7 +683,7 @@ again:
 
 					if (c_ != '0' and c_ != '1') {
 						if (ALIF_ISDIGIT(c_)) {
-							return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثنائي غير صحيح '%d'", c_));
+							return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثنائي غير صحيح '%c'", c_));
 						}
 						else {
 							tok_nextChar(_tokState);
@@ -696,7 +696,7 @@ again:
 				} while (c_ == '_');
 
 				if (ALIF_ISDIGIT(c_)) {
-					return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثنائي غير صحيح '%d'", c_));
+					return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "رقم ثنائي غير صحيح '%c'", c_));
 				}
 				if (!verify_endOfNumber(_tokState, c_, "ثنائي")) {
 					return MAKE_TOKEN(ERRORTOKEN);
