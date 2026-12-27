@@ -2375,10 +2375,85 @@ static AlifObject* list_subScript(AlifObject* _self,
 }
 
 
+// إسناد بفهرس: عدد صحيح أو قطع. كان مسار القطع غائبًا تمامًا، فـق[-1:] = [9]
+// كان يقع على مسار التسلسل ويرفع «مؤشر التكرار يجب أن يكون عدد صحيح».
+static AlifIntT list_assSubScript(AlifObject* _self,
+	AlifObject* _item, AlifObject* _value) { // 3538
+	AlifListObject* self = (AlifListObject*)_self;
+
+	if (_alifIndex_check(_item)) {
+		AlifSizeT i = alifNumber_asSizeT(_item, _alifExcIndexError_);
+		if (i == -1 and alifErr_occurred()) {
+			return -1;
+		}
+		if (i < 0) {
+			i += ALIFLIST_GET_SIZE(self);
+		}
+		return list_assItem(_self, i, _value);
+	}
+
+	if (ALIFSLICE_CHECK(_item)) {
+		AlifSizeT start{}, stop{}, step{};
+		if (alifSlice_unpack(_item, &start, &stop, &step) < 0) {
+			return -1;
+		}
+		AlifSizeT slicelength = alifSlice_adjustIndices(ALIFLIST_GET_SIZE(self), &start, &stop, step);
+
+		if (_value == nullptr) {
+			/* حذف القطع */
+			if (step == 1) {
+				return list_assSlice(self, start, stop, nullptr);
+			}
+			for (AlifSizeT cur = start + (slicelength - 1) * step; slicelength > 0;
+				--slicelength, cur -= step) {
+				if (list_assItem(_self, cur, nullptr) < 0) {
+					return -1;
+				}
+			}
+			return 0;
+		}
+
+		if (step == 1) {
+			return list_assSlice(self, start, stop, _value);
+		}
+
+		AlifObject* seq = alifSequence_fast(_value,
+			"يجب إسناد تسلسل قابل للتكرار إلى قطع متدرج");
+		if (seq == nullptr) {
+			return -1;
+		}
+		if (ALIFSEQUENCE_FAST_GET_SIZE(seq) != slicelength) {
+			alifErr_format(_alifExcValueError_,
+				"محاولة إسناد تسلسل طوله %zd إلى قطع متدرج طوله %zd",
+				ALIFSEQUENCE_FAST_GET_SIZE(seq), slicelength);
+			ALIF_DECREF(seq);
+			return -1;
+		}
+		if (slicelength == 0) {
+			ALIF_DECREF(seq);
+			return 0;
+		}
+		AlifObject** fastItems = ALIFSEQUENCE_FAST_ITEMS(seq);
+		for (AlifSizeT i = 0; i < slicelength; i++) {
+			AlifObject* item = fastItems[i];
+			ALIF_INCREF(item);
+			ALIF_XSETREF(self->item[start + i * step], item);
+		}
+		ALIF_DECREF(seq);
+		return 0;
+	}
+
+	alifErr_format(_alifExcTypeError_,
+		"مؤشر المصفوفة يجب أن يكون عدد صحيح او قطع, وليس %.200s",
+		ALIF_TYPE(_item)->name);
+	return -1;
+}
+
+
 static AlifMappingMethods _listAsMapping_ = { // 3728
 	.length = list_length,
 	.subscript = list_subScript,
-	//.assSubscript = list_assSubScript
+	.assSubscript = list_assSubScript
 };
 
 //* alif: مقارنة المصفوفات عنصراً بعنصر (كانت == تقارن الهوية فقط)
