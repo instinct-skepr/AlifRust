@@ -178,6 +178,12 @@ AlifIntT alifLexer_updateFStringExpr(TokenState* _tokState, char _cur) { // 175
 			tokMode->lastExprEnd = strlen(_tokState->start);
 		}
 		break;
+	case '=':
+		// علامة التساوي جزء من النص التشخيصي (س=) لا حدّ له فقط
+		if (tokMode->lastExprEnd == -1) {
+			tokMode->lastExprEnd = (AlifSizeT)strlen(_tokState->start) - 1;
+		}
+		break;
 	default:
 		ALIF_UNREACHABLE();
 		break;
@@ -965,8 +971,13 @@ letterQuote:
 	}
 
 
+	// علامة التساوي تصنع النص التشخيصي لنفسها، فيجب ضبطها قبل التقاط النص
+	if (c_ == '=' and INSIDE_FSTRING_EXPR(_currentTok)) {
+		_currentTok->fStringDebug = 1;
+	}
+
 	// Punctuation character
-	AlifIntT isPunctuation = (c_ == ':' or c_ == '}' or c_ == '!' or c_ == '}');
+	AlifIntT isPunctuation = (c_ == ':' or c_ == '}' or c_ == '!' or c_ == '=');
 	if (isPunctuation and INSIDE_FSTRING(_tokState) and INSIDE_FSTRING_EXPR(_currentTok)) {
 		AlifIntT cursor = _currentTok->curlyBracDepth - (c_ != '{');
 		AlifIntT inFormatSpec = _currentTok->inFormatSpec;
@@ -1087,10 +1098,6 @@ letterQuote:
 	//	return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "حرف غير قابل للطباعة", c_));
 	//}
 
-	if (c_ == '=' and INSIDE_FSTRING_EXPR(_currentTok)) {
-		_currentTok->fStringDebug = 1;
-	}
-
 	// punctuation character
 	pStart = _tokState->start;
 	pEnd = _tokState->cur;
@@ -1123,6 +1130,14 @@ static AlifIntT tokGet_fStringMode(TokenState* _tokState,
 			if (_currentTok->curlyBracExprStartDepth >= MAX_EXPR_NESTING) {
 				return MAKE_TOKEN(alifTokenizer_syntaxError(_tokState, "نص منسق:التعبير المتداخل للنص المنسق وصل الحد الاقصى لعدد التداخلات"));
 			}
+			// النص المنسق يبدأ بقوس مباشرة: لا بد من تهيئة مخزن نص التعبير هنا،
+			// وإلا فـ{س=} لا يجد ما ينسخه عند علامة التساوي.
+			// نتقدم بعد القوس ثم نرجع، حتى يبدأ المخزن من أول التعبير لا من القوس.
+			AlifIntT brace = tok_nextChar(_tokState);
+			if (!alifLexer_updateFStringExpr(_tokState, '{')) {
+				return MAKE_TOKEN(ENDMARKER);
+			}
+			tok_backup(_tokState, brace);
 			TOK_GET_MODE(_tokState)->type = TokenizerModeType_::Token_RegularMode;
 			return tokGet_normalMode(_tokState, _currentTok, _token);
 		}

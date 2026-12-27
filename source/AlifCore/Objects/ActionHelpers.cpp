@@ -1077,8 +1077,9 @@ ExprTy alifParserEngine_formattedValue(AlifParser* _p, ExprTy _expr, AlifPToken*
 
 		conversionVal = ALIF_SAFE_DOWNCAST(first, AlifUCS4, AlifIntT);
 	}
-	else if (_d and _f) {
-		conversionVal = (AlifIntT)L'ر';
+	else if (_d) {
+		// التعبير التشخيصي م"{س=}" يعرض التمثيل كما يفعل !r
+		conversionVal = (AlifIntT)L'r';
 	}
 
 	ExprTy formattedValue = alifAST_formattedValue(_expr, conversionVal,
@@ -1086,16 +1087,27 @@ ExprTy alifParserEngine_formattedValue(AlifParser* _p, ExprTy _expr, AlifPToken*
 		_lineNo, _colOffset, _endLineNo, _endColOffset, _astMem);
 
 	if (_d) {
-		/*
-		.
-		.
-		*/
-	}
-	else {
-		return formattedValue;
+		// م"{س=}" = نص المصدر حتى '=' ثم القيمة: عقدة دمج يفرّغها alifParserEngine_joinedStr
+		AlifObject* debugText = _d->data;
+		if (debugText == nullptr) {
+			alifErr_setString(_alifExcSystemError_, "نص_منسق: نص التصحيح مفقود من المرمّز");
+			return nullptr;
+		}
+		ExprTy debugConstant = alifAST_constant(ALIF_NEWREF(debugText), nullptr,
+			_lineNo, _colOffset, _endLineNo, _endColOffset, _p->astMem);
+		if (debugConstant == nullptr) {
+			return nullptr;
+		}
+		ASDLExprSeq* values = alifNew_exprSeq(2, _p->astMem);
+		if (values == nullptr) {
+			return nullptr;
+		}
+		ASDL_SEQ_SET(values, 0, debugConstant);
+		ASDL_SEQ_SET(values, 1, formattedValue);
+		return alifAST_joinedStr(values, _lineNo, _colOffset, _endLineNo, _endColOffset, _p->astMem);
 	}
 
-	return nullptr;
+	return formattedValue;
 }
 
 ExprTy alifParserEngine_concatenateStrings(AlifParser* _p, ASDLExprSeq* _strings,

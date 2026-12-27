@@ -117,10 +117,11 @@ static AlifIntT initialize_token(AlifParser* _p,
 		return -1;
 	}
 
-	_pToken->data = nullptr;
-	if (_token->data != nullptr) {
-		if (alifASTMem_listAddAlifObj(_p->astMem, _token->data) < 0) {
+	_pToken->data = _token->data;
+	if (_pToken->data != nullptr) {
+		if (alifASTMem_listAddAlifObj(_p->astMem, _pToken->data) < 0) {
 			ALIF_DECREF(_pToken->data);
+			_pToken->data = nullptr;
 			return -1;
 		}
 	}
