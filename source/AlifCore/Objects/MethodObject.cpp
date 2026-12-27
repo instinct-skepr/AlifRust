@@ -130,6 +130,23 @@ static AlifObject* meth_get_qualname__(AlifObject* _self, void* _closure) { // 2
 }
 
 
+// تمثيل الدالة المضمنة: بالاسم فقط، بلا عنوان ذاكرة، حتى تصلح مقارنة نصوص الأخطاء
+static AlifObject* meth_repr(AlifObject* _self) { // 336
+	AlifCPPFunctionObject* op = ALIFCPPFUNCTIONOBJECT_CAST(_self);
+	if (op->self == nullptr or ALIFMODULE_CHECK(op->self)) {
+		return alifUStr_fromFormat("<دالة مضمنة %s>", op->ml_->name);
+	}
+
+	AlifObject* qualname = meth_get_qualname__(_self, nullptr);
+	if (qualname == nullptr) {
+		return nullptr;
+	}
+	AlifObject* res = alifUStr_fromFormat("<دالة مضمنة %S>", qualname);
+	ALIF_DECREF(qualname);
+	return res;
+}
+
+
 static AlifGetSetDef _methGetSets_[] = { // 273
 	//{"__اسم__", meth_get_name__, nullptr, nullptr},
 	{"__اسم_مميز__", meth_get_qualname__, nullptr, nullptr},
@@ -144,6 +161,7 @@ AlifTypeObject _alifCPPFunctionType_ = { // 332
 	.name = "دالة_او_صفة_مضمنة",
 	.basicSize = sizeof(AlifCPPFunctionObject),
 	.vectorCallOffset = offsetof(AlifCPPFunctionObject, vectorCall),
+	.repr = meth_repr,
 	.call = cfunction_call,
 	.getAttro = alifObject_genericGetAttr,
 	.flags = ALIF_TPFLAGS_DEFAULT | ALIF_TPFLAGS_HAVE_GC |
